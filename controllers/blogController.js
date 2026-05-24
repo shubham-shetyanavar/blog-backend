@@ -43,3 +43,17 @@ export const createBlog = async (req, res) => {
     res.status(500).json({ message: "Failed to create blog" });
   }
 };
+
+export const deleteBlogById = async (req, res) => {
+  try {
+    const blog = await Blog.findByIdAndDelete(req.params.id);
+
+    if (!blog) {
+      return res.status(404).json({ message: "Blog not found" });
+    }
+
+    res.json({ message: "Blog deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to delete blog" });
+  }
+};
